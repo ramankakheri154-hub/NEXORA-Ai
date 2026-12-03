@@ -3,1089 +3,1154 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090c19">
+<meta name="theme-color" content="#050916">
 <title>NEXORA AI — Think Beyond</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
 :root{
-  --bg:#090c19;
-  --panel:#11172a;
-  --line:#252e49;
-  --blue:#91aaff;
-  --text:#f4f6ff;
-  --muted:#929db9;
+ --bg:#050916;
+ --panel:#0b1225;
+ --panel2:#101b35;
+ --line:#1d3155;
+ --blue:#168cff;
+ --cyan:#20d5ff;
+ --purple:#5945ff;
+ --text:#f4f7ff;
+ --muted:#91a2c4;
 }
-
 body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:system-ui,-apple-system,sans-serif;
-  min-height:100vh;
+ background:var(--bg);
+ color:var(--text);
+ font-family:system-ui,-apple-system,sans-serif;
+ min-height:100vh;
 }
+button,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
 
+/* HOME HEADER */
 header{
-  height:72px;
-  padding:0 20px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid var(--line);
-  background:#0b0e1bee;
-  position:sticky;
-  top:0;
-  z-index:5;
+ height:72px;
+ padding:0 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--line);
+ background:#070d1cf5;
+ position:sticky;
+ top:0;
+ z-index:20;
 }
-
 .brand{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  font-weight:800;
-  letter-spacing:2px;
-  font-size:19px;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ font-size:20px;
+ font-weight:850;
+ letter-spacing:1px;
 }
-
-.logo{font-size:29px;color:#91aaff}
+.logo{
+ font-size:30px;
+ color:var(--cyan);
+ text-shadow:0 0 18px #168cff;
+}
 .brand span:last-child{color:var(--blue)}
-
-.menu{
-  border:1px solid var(--line);
-  background:var(--panel);
-  color:white;
-  padding:10px 13px;
-  border-radius:12px;
-  font-size:20px;
+.top-links{
+ display:flex;
+ align-items:center;
+ gap:28px;
+}
+.top-links button{
+ background:none;
+ border:0;
+ color:#c5d2ed;
+ font-size:14px;
+}
+.top-links button:hover{color:var(--cyan)}
+.get-started{
+ border:0;
+ padding:11px 20px;
+ border-radius:30px;
+ color:white;
+ background:linear-gradient(110deg,#087cff,#5945ff);
+ box-shadow:0 0 22px #087cff55;
+}
+.menu-btn{
+ display:none;
+ border:1px solid var(--line);
+ background:var(--panel);
+ color:white;
+ border-radius:12px;
+ padding:10px 14px;
+ font-size:21px;
 }
 
-main{
-  max-width:950px;
-  margin:auto;
-  padding:25px 16px 110px;
-}
-
+/* HOME */
+#home-view{display:block}
 .hero{
-  position:relative;
-  isolation:isolate;
-  min-height:570px;
-  padding:85px 20px 65px;
-  overflow:hidden;
-  border-radius:22px;
-  border:1px solid #263c67;
-  background:
-    linear-gradient(90deg,rgba(3,7,18,.94),rgba(3,7,18,.55),rgba(3,7,18,.12)),
-    linear-gradient(0deg,#050914 0%,transparent 55%),
-    url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1600")
-    center right/cover no-repeat;
-  box-shadow:0 0 45px rgba(25,105,255,.15);
-  text-align:center;
+ min-height:650px;
+ padding:85px 18px 65px;
+ text-align:center;
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ background:
+ linear-gradient(90deg,rgba(3,7,18,.92),rgba(3,7,18,.53),rgba(3,7,18,.25)),
+ linear-gradient(0deg,#050916 0%,transparent 65%),
+ url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1800")
+ center/cover no-repeat;
 }
-
+.hero:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:-1;
+ background:radial-gradient(ellipse at center,transparent 20%,#050916aa 100%);
+}
 .hero-content{
-  position:relative;
-  z-index:1;
-  max-width:850px;
-  margin:auto;
+ max-width:900px;
+ margin:auto;
 }
-
 .eyebrow{
-  color:#45aaff;
-  font-size:12px;
-  letter-spacing:3px;
-  margin-bottom:24px;
+ color:var(--cyan);
+ font-size:12px;
+ letter-spacing:4px;
+ margin-bottom:25px;
 }
-
-h1{
-  font-size:clamp(42px,8vw,76px);
-  font-weight:900;
-  letter-spacing:-2px;
-  margin:15px 0;
+.hero h1{
+ font-size:clamp(48px,10vw,100px);
+ letter-spacing:-3px;
+ font-weight:900;
+ text-shadow:0 0 35px #168cff33;
 }
-
-h1 span{color:#168cff}
-
+.hero h1 span{
+ background:linear-gradient(120deg,#18d5ff,#287cff,#7655ff);
+ -webkit-background-clip:text;
+ color:transparent;
+}
 .hero h2{
-  font-size:clamp(20px,4vw,30px);
-  margin:10px 0;
-  color:#eaf3ff;
+ font-size:clamp(21px,4vw,34px);
+ font-weight:500;
+ margin:8px 0 18px;
 }
-
 .subtitle{
-  max-width:550px;
-  margin:18px auto;
-  color:#b9c9df;
-  line-height:1.7;
-  font-size:14px;
+ max-width:650px;
+ margin:0 auto;
+ color:#b7c8e7;
+ line-height:1.7;
+ font-size:15px;
 }
-
-.searchbox{
-  max-width:650px;
-  margin:35px auto 0;
-  padding:12px 16px;
-  background:rgba(5,13,30,.92);
-  border:1px solid #268cff;
-  border-radius:18px;
-  box-shadow:0 0 28px rgba(0,110,255,.25);
+.home-search{
+ max-width:760px;
+ margin:36px auto 0;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:10px 12px 10px 20px;
+ border:1px solid #168cff;
+ border-radius:50px;
+ background:#050b1cdd;
+ box-shadow:0 0 35px #087cff44,inset 0 0 20px #087cff12;
 }
-
-textarea{
-  width:100%;
-  min-height:65px;
-  background:transparent;
-  color:white;
-  border:0;
-  outline:0;
-  resize:vertical;
-  font:16px system-ui;
-  padding:10px;
+.home-search .search-icon{
+ font-size:25px;
+ color:var(--cyan);
 }
-
-textarea::placeholder{color:#8995b2}
-
-.searchrow{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  color:#73baff;
-  font-size:13px;
+.home-search input{
+ flex:1;
+ min-width:0;
+ background:transparent;
+ border:0;
+ outline:0;
+ color:white;
+ font-size:16px;
+ padding:12px 4px;
 }
-
-.primary{
-  background:linear-gradient(120deg,#087cff,#513bff);
-  color:white;
-  border:0;
-  border-radius:30px;
-  padding:12px 22px;
-  font-weight:700;
-  font-size:15px;
+.home-search input::placeholder{color:#8494b5}
+.home-search button{
+ width:52px;
+ height:52px;
+ border:0;
+ border-radius:50%;
+ color:white;
+ font-size:22px;
+ background:linear-gradient(130deg,#087cff,#5945ff);
+ box-shadow:0 0 20px #087cff77;
 }
-
-#result{
-  display:none;
-  margin-top:18px;
-  padding:18px;
-  border:1px solid var(--line);
-  border-radius:15px;
-  background:#0d1222;
-  white-space:pre-wrap;
-  line-height:1.7;
-  overflow-wrap:anywhere;
+.home-tools{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:12px;
+ margin-top:30px;
 }
-
-.hero-tools{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:9px;
-  margin-top:24px;
+.home-tools button{
+ color:#eaf2ff;
+ background:#09152cdd;
+ border:1px solid #31527e;
+ border-radius:30px;
+ padding:12px 19px;
+ font-size:13px;
+ box-shadow:0 5px 20px #0005;
 }
-
-.hero-tools button{
-  padding:10px 13px;
-  border-radius:20px;
-  border:1px solid #345078;
-  background:#09172c;
-  color:white;
-  font-size:12px;
+.home-tools button:hover{
+ border-color:var(--cyan);
+ box-shadow:0 0 20px #168cff55;
 }
-
-.sectiontitle{
-  font-size:13px;
-  color:var(--muted);
-  letter-spacing:2px;
-  margin:35px 0 15px;
+.home-section{
+ max-width:1100px;
+ padding:35px 18px 100px;
+ margin:auto;
 }
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
+.section-title{
+ color:var(--muted);
+ letter-spacing:3px;
+ font-size:13px;
+ margin-bottom:20px;
 }
-
-.card{
-  background:#14171d;
-  border:1px solid #292f39;
-  border-radius:16px;
-  padding:19px 16px;
-  min-height:120px;
+.feature-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
 }
-
-.icon{font-size:24px;margin-bottom:13px}
-.card strong{display:block;font-size:15px;margin-bottom:6px}
-.card small{color:var(--muted);font-size:12px;line-height:1.5}
-
-footer{
-  text-align:center;
-  color:#858d99;
-  font-size:11px;
-  margin-top:32px;
-  padding-top:20px;
-  border-top:1px solid #252a33;
+.feature{
+ padding:22px;
+ border:1px solid var(--line);
+ border-radius:17px;
+ background:linear-gradient(145deg,#101b34,#080e1e);
 }
-
-/* CHAT */
-
-#chat-panel{
-  display:none;
-  margin:25px 0 120px;
-  background:#ffffff;
-  color:#202124;
-  border-radius:20px;
-  border:1px solid #e5e7eb;
-  overflow:hidden;
-  box-shadow:0 12px 40px rgba(0,0,0,.15);
-  scroll-margin-top:85px;
+.feature-icon{
+ font-size:25px;
+ color:var(--cyan);
+ margin-bottom:12px;
 }
+.feature strong{display:block;margin-bottom:7px}
+.feature small{color:var(--muted);line-height:1.6}
 
-.chat-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:16px;
-  border-bottom:1px solid #eceef1;
-  background:#fff;
+/* WORKSPACE */
+#workspace{
+ display:none;
+ min-height:calc(100vh - 72px);
 }
-
-.chat-brand{
-  font-size:17px;
-  font-weight:800;
-  color:#17191d;
+.workspace-layout{
+ display:flex;
+ min-height:calc(100vh - 72px);
 }
-
-.chat-brand span{color:#647fe4}
-
-.chat-actions{display:flex;gap:8px}
-
-.chat-action{
-  border:1px solid #e1e4e8;
-  background:white;
-  color:#30343b;
-  padding:9px 11px;
-  border-radius:10px;
-  font-size:12px;
-  font-weight:600;
+.sidebar{
+ width:270px;
+ flex-shrink:0;
+ display:flex;
+ flex-direction:column;
+ background:#080f20;
+ border-right:1px solid var(--line);
+ padding:18px 13px;
 }
-
-#history-panel{
-  display:none;
-  padding:12px;
-  background:#f8f9fb;
-  border-bottom:1px solid #e5e7eb;
+.sidebar-brand{
+ font-size:13px;
+ color:var(--muted);
+ letter-spacing:2px;
+ padding:5px 10px 18px;
 }
-
-.history-title{
-  font-size:12px;
-  color:#737984;
-  margin-bottom:9px;
+.side-home,.tool-link,.new-chat{
+ width:100%;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ border:1px solid transparent;
+ border-radius:11px;
+ padding:12px;
+ margin-bottom:6px;
+ color:#c6d4ef;
+ background:transparent;
+ text-align:left;
+ font-size:13px;
 }
-
+.side-home:hover,.tool-link:hover,.new-chat:hover{
+ background:#12213e;
+ border-color:#29436c;
+}
+.tool-link.active{
+ background:linear-gradient(110deg,#102d58,#171c49);
+ border-color:#247cff;
+ color:white;
+ box-shadow:0 0 18px #087cff22;
+}
+.tool-icon{
+ width:23px;
+ text-align:center;
+ font-size:18px;
+ color:var(--cyan);
+}
+.sidebar-divider{
+ height:1px;
+ background:var(--line);
+ margin:12px 5px;
+}
+.current-tool-label{
+ padding:10px;
+ color:var(--cyan);
+ font-size:12px;
+ font-weight:750;
+ letter-spacing:1px;
+}
+.new-chat{
+ background:linear-gradient(110deg,#087cff,#493dce);
+ color:white;
+ justify-content:center;
+ font-weight:700;
+ margin:4px 0 14px;
+}
+.history-heading{
+ color:var(--muted);
+ font-size:11px;
+ letter-spacing:1px;
+ padding:10px;
+}
+#history-list{
+ display:flex;
+ flex-direction:column;
+ gap:5px;
+ overflow-y:auto;
+}
 .history-item{
-  width:100%;
-  display:block;
-  text-align:left;
-  padding:12px;
-  margin-bottom:7px;
-  border:1px solid #e7e9ed;
-  background:white;
-  border-radius:10px;
-  color:#30343b;
-  font-size:13px;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
+ width:100%;
+ border:1px solid transparent;
+ border-radius:9px;
+ padding:11px;
+ text-align:left;
+ color:#b9c8e3;
+ background:transparent;
+ font-size:12px;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
 }
-
+.history-item:hover{background:#121f38}
 .history-item.active{
-  border-color:#8197e9;
-  background:#f0f3ff;
+ background:#142849;
+ border-color:#27518a;
+ color:white;
+}
+.history-empty{
+ color:#7183a5;
+ font-size:12px;
+ padding:10px;
 }
 
+/* CHAT AREA */
+.workspace-main{
+ flex:1;
+ min-width:0;
+ display:flex;
+ flex-direction:column;
+ min-height:calc(100vh - 72px);
+ background:
+ radial-gradient(ellipse at 50% 0%,#10234a55,transparent 55%),
+ #050916;
+}
+.workspace-top{
+ min-height:65px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:12px 24px;
+ border-bottom:1px solid var(--line);
+ background:#080f20cc;
+}
+.workspace-title{
+ font-size:16px;
+ font-weight:750;
+}
+.workspace-title span{color:var(--cyan)}
+.workspace-top small{
+ color:var(--muted);
+ font-size:11px;
+}
+.mobile-menu{
+ display:none;
+ border:1px solid var(--line);
+ border-radius:9px;
+ background:var(--panel);
+ color:white;
+ padding:8px 11px;
+}
 #chat-messages{
-  min-height:300px;
-  max-height:55vh;
-  overflow-y:auto;
-  padding:18px 14px;
-  background:#fff;
-  scroll-behavior:smooth;
-  overscroll-behavior:contain;
+ flex:1;
+ width:100%;
+ max-width:900px;
+ margin:0 auto;
+ padding:35px 24px 25px;
+ overflow-y:auto;
 }
-
 .empty-chat{
-  text-align:center;
-  padding:65px 15px;
-  color:#7b818b;
+ min-height:45vh;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
 }
-
+.empty-logo{
+ width:68px;
+ height:68px;
+ display:grid;
+ place-items:center;
+ border:1px solid #247cff;
+ border-radius:50%;
+ color:var(--cyan);
+ font-size:35px;
+ box-shadow:0 0 30px #087cff55;
+ margin-bottom:22px;
+}
 .empty-chat h2{
-  font-size:23px;
-  color:#242830;
-  margin-bottom:10px;
+ font-size:clamp(24px,4vw,36px);
+ margin-bottom:10px;
 }
-
-.empty-chat p{font-size:13px;line-height:1.6}
-
+.empty-chat p{
+ max-width:450px;
+ color:var(--muted);
+ line-height:1.7;
+ font-size:14px;
+}
 .message{
-  display:flex;
-  flex-direction:column;
-  margin-bottom:20px;
+ display:flex;
+ flex-direction:column;
+ margin-bottom:25px;
 }
-
 .message.user{align-items:flex-end}
 .message.assistant{align-items:flex-start}
-
 .message-label{
-  font-size:11px;
-  color:#858b95;
-  margin-bottom:5px;
+ color:#8195b9;
+ font-size:11px;
+ margin-bottom:7px;
 }
-
 .message-content{
-  max-width:90%;
-  padding:12px 15px;
-  border-radius:16px;
-  font-size:14px;
-  line-height:1.7;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
+ max-width:min(88%,700px);
+ padding:14px 18px;
+ border-radius:17px;
+ border:1px solid #20385e;
+ background:#101d36;
+ color:#eaf1ff;
+ font-size:14px;
+ line-height:1.8;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
 }
-
 .message.user .message-content{
-  background:#e9efff;
-  color:#202a42;
-  border-bottom-right-radius:5px;
+ background:linear-gradient(120deg,#123b72,#25245d);
+ border-color:#326dba;
+ border-bottom-right-radius:5px;
 }
-
 .message.assistant .message-content{
-  background:#f4f5f7;
-  color:#252830;
-  border-bottom-left-radius:5px;
+ background:#0c162b;
+ border-color:#1c3153;
+ border-bottom-left-radius:5px;
 }
-
 .message.error .message-content{
-  background:#fff0f0;
-  color:#a52b2b;
+ border-color:#9d414d;
+ color:#ffb9c0;
+}
+  </style>
+  <style>
+/* MESSAGE INPUT */
+.composer-wrap{
+ width:100%;
+ max-width:900px;
+ margin:0 auto;
+ padding:12px 24px 22px;
+}
+.composer{
+ display:flex;
+ align-items:flex-end;
+ gap:12px;
+ padding:12px;
+ border:1px solid #28558b;
+ border-radius:19px;
+ background:#0b152b;
+ box-shadow:0 0 25px #087cff18;
+}
+.composer textarea{
+ flex:1;
+ min-width:0;
+ min-height:45px;
+ max-height:150px;
+ resize:none;
+ background:transparent;
+ border:0;
+ outline:0;
+ color:white;
+ padding:12px 5px;
+ font-size:14px;
+ line-height:1.6;
+}
+.composer textarea::placeholder{color:#8293b2}
+.send-btn{
+ width:46px;
+ height:46px;
+ flex-shrink:0;
+ border:0;
+ border-radius:13px;
+ color:white;
+ font-size:20px;
+ background:linear-gradient(130deg,#087cff,#5945ff);
+ box-shadow:0 0 17px #087cff55;
+}
+.send-btn:disabled{opacity:.45}
+.composer-note{
+ color:#7082a3;
+ font-size:10px;
+ text-align:center;
+ margin-top:10px;
 }
 
-.chat-composer{
-  padding:13px;
-  border-top:1px solid #eceef1;
-  background:#fff;
+/* TOOL SUGGESTIONS */
+.suggestions{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:9px;
+ margin-top:24px;
+}
+.suggestions button{
+ background:#0b1830;
+ color:#b9d6ff;
+ border:1px solid #29466e;
+ border-radius:20px;
+ padding:9px 13px;
+ font-size:11px;
+}
+.suggestions button:hover{
+ border-color:var(--cyan);
+ color:white;
 }
 
-.composer-box{
-  border:1px solid #dfe2e7;
-  border-radius:16px;
-  padding:10px;
-  background:#fff;
+/* SIDEBAR MOBILE */
+.sidebar-overlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#0009;
+ z-index:29;
 }
-
-#chat-question{
-  width:100%;
-  min-height:55px;
-  max-height:150px;
-  resize:vertical;
-  border:0;
-  outline:0;
-  background:transparent;
-  color:#202124;
-  font:14px system-ui;
-  padding:5px;
-}
-
-#chat-question::placeholder{color:#969ba4}
-
-.composer-bottom{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-top:7px;
-}
-
-.composer-bottom small{
-  color:#969ba4;
-  font-size:10px;
-}
-
-#send-button{
-  background:#202124;
-  color:white;
-  border:0;
-  border-radius:11px;
-  padding:10px 17px;
-  font-size:13px;
-  font-weight:700;
-}
-
-#send-button:disabled{opacity:.5}
-
-.chat-note{
-  text-align:center;
-  color:#969ba4;
-  font-size:10px;
-  padding:9px;
-  background:#fff;
-}
-
-
-/* CHAT HISTORY SIDEBAR */
-#sidebar{
-  position:fixed; top:72px; left:0; bottom:0; width:280px;
-  z-index:900; display:none; overflow-y:auto;
-  padding:16px; background:#0d1324; border-right:1px solid var(--line);
-  box-shadow:12px 0 35px rgba(0,0,0,.25);
-}
-#sidebar.open{display:block}
-.sidebar-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
-.sidebar-title{font-size:13px;letter-spacing:1px;color:#cbd6f2;font-weight:700}
-.sidebar-new{border:1px solid #35558b;background:#14264a;color:#fff;border-radius:10px;padding:9px 11px;font-size:12px}
-#history-list{display:flex;flex-direction:column;gap:7px}
-.history-item{width:100%;display:block;text-align:left;padding:12px;border:1px solid #222f4b;background:#111a30;border-radius:10px;color:#dce5ff;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.history-item.active{border-color:#648cff;background:#1a2a50}
-.sidebar-empty{color:var(--muted);font-size:12px;padding:10px 2px}
-#sidebar-shade{display:none;position:fixed;inset:72px 0 0;z-index:850;background:rgba(0,0,0,.48)}
-#sidebar-shade.show{display:block}
-@media(min-width:850px){body.sidebar-open main{margin-left:280px}body.sidebar-open header{padding-left:20px}}
-@media(max-width:849px){#sidebar{width:min(82vw,300px)}body.sidebar-open{overflow:hidden}}
-
-nav{
+@media(max-width:760px){
+ header{height:62px;padding:0 15px}
+ .top-links{display:none}
+ .menu-btn{display:block}
+ .hero{padding-top:65px;min-height:600px}
+ .feature-grid{grid-template-columns:repeat(2,1fr)}
+ #workspace{min-height:calc(100vh - 62px)}
+ .workspace-layout{min-height:calc(100vh - 62px)}
+ .sidebar{
   position:fixed;
+  top:62px;
   bottom:0;
   left:0;
-  right:0;
-  z-index:1000;
-  display:flex;
-  justify-content:space-around;
-  background:#0a0e1af5;
-  border-top:1px solid var(--line);
-  padding:12px 3px calc(12px + env(safe-area-inset-bottom));
+  width:275px;
+  z-index:30;
+  transform:translateX(-105%);
+  transition:transform .25s ease;
+  overflow-y:auto;
+ }
+ .sidebar.open{transform:translateX(0)}
+ .sidebar-overlay.show{display:block}
+ .workspace-main{min-height:calc(100vh - 62px)}
+ .mobile-menu{display:block}
+ .workspace-top{padding:10px 13px}
+ #chat-messages{padding:25px 14px}
+ .composer-wrap{padding:10px 13px 18px}
+ .message-content{max-width:94%}
 }
-
-nav button{
-  background:none;
-  border:0;
-  color:var(--muted);
-  font-size:11px;
-  padding:4px;
-}
-
-nav button b{
-  display:block;
-  font-size:20px;
-  margin-bottom:3px;
-  font-weight:500;
-}
-
-nav button.active{color:var(--blue)}
-
-@media(min-width:600px){
-  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-
-@media(max-width:600px){
-  .hero{
-    min-height:540px;
-    padding:75px 15px 45px;
-    background-position:62% center;
-  }
-
-  .chat-header{padding:12px}
-  .chat-actions{gap:5px}
-  .chat-action{padding:8px;font-size:11px}
-  #chat-messages{min-height:280px}
-  .message-content{max-width:94%}
+@media(max-width:430px){
+ .feature-grid{grid-template-columns:1fr}
+ .home-tools{gap:8px}
+ .home-tools button{padding:10px 13px}
+ .hero h1{letter-spacing:-2px}
+ .home-search{padding:7px 8px 7px 15px}
+ .home-search button{width:44px;height:44px}
 }
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
 <header>
-  <div class="brand">
-    <span class="logo">◖▰◗</span>
-    <div>NEXORA <span>AI</span></div>
-  </div>
+ <div class="brand">
+  <span class="logo">◖▰◗</span>
+  <span>NEXORA <span>AI</span></span>
+ </div>
 
-  <button class="menu" onclick="toggleSidebar()" aria-label="Open chat history">☰</button>
+ <nav class="top-links">
+  <button onclick="showHome()">Home</button>
+  <button onclick="showHome()">Tools</button>
+  <button onclick="showHome()">About</button>
+  <button onclick="showHome()">Pricing</button>
+  <button onclick="showHome()">Contact</button>
+ </nav>
+
+ <button class="get-started" onclick="openTool('AI Chat')">
+  Get Started ↗
+ </button>
+ <button class="menu-btn" onclick="toggleSidebar()">☰</button>
 </header>
 
-<aside id="sidebar" aria-label="Chat history">
-  <div class="sidebar-top">
-    <div class="sidebar-title">YOUR CHATS</div>
-    <button class="sidebar-new" onclick="newChat()">＋ New chat</button>
-  </div>
-  <div id="history-list"></div>
-</aside>
-<div id="sidebar-shade" onclick="toggleSidebar(false)"></div>
-
-<main>
-
-<section class="hero">
+<!-- HOME INTERFACE -->
+<main id="home-view">
+ <section class="hero">
   <div class="hero-content">
+   <div class="eyebrow">✦ THE NEXT GENERATION OF INTELLIGENCE</div>
 
-    <div class="eyebrow">✦ THE NEXT GENERATION OF INTELLIGENCE</div>
+   <h1>NEXORA <span>AI</span></h1>
+   <h2>Think Beyond. Discover More.</h2>
 
-    <h1>NEXORA <span>AI</span></h1>
+   <p class="subtitle">
+    Your all-in-one AI platform for search, chat,
+    answers, coding and creativity.
+   </p>
 
-    <h2>Think Beyond. Discover More.</h2>
+   <div class="home-search">
+    <span class="search-icon">⌕</span>
+    <input id="home-input" placeholder="Ask anything...">
+    <button onclick="homeSearch()">➜</button>
+   </div>
 
-    <p class="subtitle">
-      Your all-in-one AI platform for search, chat, answers,
-      coding and creativity.
-    </p>
-
-    <div class="searchbox">
-      <textarea id="prompt" placeholder="Ask anything..."></textarea>
-
-      <div class="searchrow">
-        <span>✦ NEXORA AI</span>
-        <button class="primary" onclick="askNexora()">Explore ↗</button>
-      </div>
-    </div>
-
-    <div id="result"></div>
-
-    <div class="hero-tools">
-      <button onclick="chooseTool('AI Search')">⌕ AI Search</button>
-      <button onclick="chooseTool('AI Chat')">◌ AI Chat</button>
-      <button onclick="chooseTool('AI Answers')">✧ AI Answers</button>
-      <button onclick="chooseTool('AI Coding')">‹ › AI Coding</button>
-      <button onclick="chooseTool('AI Image Generation')">▧ AI Images</button>
-    </div>
-
+   <div class="home-tools">
+    <button onclick="openTool('AI Search')">⌕ AI Search</button>
+    <button onclick="openTool('AI Chat')">◌ AI Chat</button>
+    <button onclick="openTool('AI Answers')">✧ AI Answers</button>
+    <button onclick="openTool('AI Coding')">‹ › AI Coding</button>
+    <button onclick="openTool('AI Images')">▧ AI Images</button>
+   </div>
   </div>
-</section>
+ </section>
 
-<section id="tools">
-  <div class="sectiontitle">WHY NEXORA AI</div>
+ <section class="home-section">
+  <div class="section-title">WHY NEXORA AI</div>
 
-  <div class="grid">
-    <div class="card">
-      <div class="icon">ϟ</div>
-      <strong>Blazing Fast</strong>
-      <small>Fast and intelligent experience</small>
-    </div>
+  <div class="feature-grid">
+   <div class="feature">
+    <div class="feature-icon">ϟ</div>
+    <strong>Blazing Fast</strong>
+    <small>Fast and intelligent experience.</small>
+   </div>
 
-    <div class="card">
-      <div class="icon">♧</div>
-      <strong>Privacy First</strong>
-      <small>Your experience matters</small>
-    </div>
+   <div class="feature">
+    <div class="feature-icon">♧</div>
+    <strong>Privacy First</strong>
+    <small>Your experience matters.</small>
+   </div>
 
-    <div class="card">
-      <div class="icon">◎</div>
-      <strong>Global Access</strong>
-      <small>Explore ideas without limits</small>
-    </div>
+   <div class="feature">
+    <div class="feature-icon">◎</div>
+    <strong>Global Access</strong>
+    <small>Explore ideas without limits.</small>
+   </div>
 
-    <div class="card">
-      <div class="icon">▣</div>
-      <strong>Next-Gen AI</strong>
-      <small>Powerful AI capabilities</small>
-    </div>
+   <div class="feature">
+    <div class="feature-icon">▣</div>
+    <strong>Next-Gen AI</strong>
+    <small>Powerful AI capabilities.</small>
+   </div>
 
-    <div class="card">
-      <div class="icon">☆</div>
-      <strong>Premium Design</strong>
-      <small>A beautiful workspace</small>
-    </div>
+   <div class="feature">
+    <div class="feature-icon">☆</div>
+    <strong>Premium Design</strong>
+    <small>A beautiful workspace.</small>
+   </div>
 
-    <div class="card">
-      <div class="icon">∞</div>
-      <strong>More Possibilities</strong>
-      <small>Discover something new</small>
-    </div>
+   <div class="feature">
+    <div class="feature-icon">∞</div>
+    <strong>More Possibilities</strong>
+    <small>Discover something new.</small>
+   </div>
   </div>
-</section>
-
-<section id="chat-panel">
-
-  <div class="chat-header">
-    <div class="chat-brand">NEXORA <span>AI</span></div>
-
-    <div class="chat-actions">
-      <button class="chat-action" onclick="toggleSidebar()">
-        ☷ History
-      </button>
-
-      <button class="chat-action" onclick="newChat()">
-        + New Chat
-      </button>
-    </div>
-  </div>
-
-  <div id="chat-messages"></div>
-
-  <div class="chat-composer">
-    <div class="composer-box">
-
-      <textarea
-        id="chat-question"
-        placeholder="Message NEXORA AI..."
-        rows="2"
-      ></textarea>
-
-      <div class="composer-bottom">
-        <small>AI can make mistakes. Verify important information.</small>
-        <button id="send-button" onclick="sendChat()">Send ↗</button>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="chat-note">
-    Your chat history is saved in this browser on this device.
-  </div>
-
-</section>
-
-<footer>NEXORA AI · THINK BEYOND, DISCOVER MORE</footer>
-
+ </section>
 </main>
 
-<nav>
-  <button class="active" onclick="goHome(this)">
-    <b>⌂</b>Home
-  </button>
+<!-- WORKSPACE INTERFACE -->
+<section id="workspace">
+ <div class="workspace-layout">
 
-  <button onclick="chooseTool('AI Search',this)">
-    <b>⌕</b>Search
-  </button>
+  <div class="sidebar-overlay" id="sidebar-overlay"
+   onclick="toggleSidebar()"></div>
 
-  <button onclick="chooseTool('AI Chat',this)">
-    <b>◌</b>Chat
-  </button>
+  <aside class="sidebar" id="sidebar">
+   <div class="sidebar-brand">NEXORA WORKSPACE</div>
 
-  <button onclick="chooseTool('AI Answers',this)">
-    <b>✧</b>Answers
-  </button>
+   <button class="side-home" onclick="showHome()">
+    <span class="tool-icon">⌂</span> Home
+   </button>
 
-  <button onclick="chooseTool('Smart Search',this)">
-    <b>◎</b>Smart
-  </button>
-</nav>
+   <div class="sidebar-divider"></div>
 
-<script>
-let selectedTool = 'AI Search';
-let chatViewActive = false;
+   <button class="tool-link" data-tool="AI Search"
+    onclick="openTool('AI Search')">
+    <span class="tool-icon">⌕</span> AI Search
+   </button>
 
-function showHomeView(){
-  document.getElementById('chat-panel').style.display = 'none';
-  document.body.classList.remove('sidebar-open');
-  document.getElementById('sidebar').classList.remove('open');
-  document.getElementById('sidebar-shade').classList.remove('show');
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  document.querySelector('nav button').classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
+   <button class="tool-link" data-tool="AI Chat"
+    onclick="openTool('AI Chat')">
+    <span class="tool-icon">◌</span> AI Chat
+   </button>
 
-window.addEventListener('popstate',()=>{
-  if(location.hash !== '#chat'){
-    chatViewActive = false;
-    showHomeView();
-  }else{
-    chatViewActive = true;
-    document.getElementById('chat-panel').style.display = 'block';
-  }
-});
+   <button class="tool-link" data-tool="AI Answers"
+    onclick="openTool('AI Answers')">
+    <span class="tool-icon">✧</span> AI Answers
+   </button>
 
-function chooseTool(tool,button){
-  selectedTool = tool;
-  const chatPanel = document.getElementById('chat-panel');
-  if(tool === 'AI Chat'){
-    chatPanel.style.display = 'block';
-    if(!chatViewActive){ history.pushState({nexoraChat:true},'','#chat'); chatViewActive = true; }
-    if(button){ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active')); button.classList.add('active'); }
-    chatPanel.scrollIntoView({behavior:'smooth',block:'start'});
-    document.getElementById('chat-question').focus({preventScroll:true});
-  }else{
-    chatPanel.style.display = 'none';
-    if(button){ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active')); button.classList.add('active'); }
-    document.getElementById('tools').scrollIntoView({behavior:'smooth'});
-    document.getElementById('prompt').focus({preventScroll:true});
-  }
-}
+   <button class="tool-link" data-tool="AI Coding"
+    onclick="openTool('AI Coding')">
+    <span class="tool-icon">‹ ›</span> AI Coding
+   </button>
 
-function goHome(){
-  if(chatViewActive && location.hash === '#chat'){ history.back(); return; }
-  chatViewActive = false;
-  showHomeView();
-}
+   <button class="tool-link" data-tool="AI Images"
+    onclick="openTool('AI Images')">
+    <span class="tool-icon">▧</span> AI Images
+   </button>
 
-function toggleSidebar(force){
-  const sidebar=document.getElementById('sidebar');
-  const shade=document.getElementById('sidebar-shade');
-  const open=typeof force==='boolean' ? force : !sidebar.classList.contains('open');
-  sidebar.classList.toggle('open',open);
-  shade.classList.toggle('show',open);
-  document.body.classList.toggle('sidebar-open',open);
-  if(open) renderHistory();
-}
+   <div class="sidebar-divider"></div>
 
-function askNexora(){
-  const q = document.getElementById('prompt').value.trim();
-  const r = document.getElementById('result');
+   <div class="current-tool-label" id="current-tool-label">
+    AI CHAT
+   </div>
 
-  r.style.display = 'block';
+   <button class="new-chat" onclick="newConversation()">
+    ＋ New Chat
+   </button>
 
-  r.textContent = q
-    ? 'Your idea: ' + q +
-      '\n\nSelected workspace: ' + selectedTool +
-      '\n\nThis workspace is ready for its AI integration.'
-    : 'Type a question or idea above to get started.';
+   <div class="history-heading">YOUR HISTORY</div>
 
-  r.scrollIntoView({behavior:'smooth',block:'nearest'});
-}
+   <div id="history-list">
+    <div class="history-empty">No conversations yet.</div>
+   </div>
+  </aside>
 
-/* CHAT HISTORY */
+  <main class="workspace-main">
+   <div class="workspace-top">
+    <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
 
-const STORAGE_KEY = 'nexora_chats_v1';
-const ACTIVE_CHAT_KEY = 'nexora_active_chat_v1';
+    <div class="workspace-title" id="workspace-title">
+     ◌ <span>AI Chat</span>
+    </div>
 
-let conversations = [];
+    <small>Think Beyond.</small>
+   </div>
+
+   <div id="chat-messages">
+    <div class="empty-chat">
+     <div class="empty-logo">◖▰◗</div>
+     <h2>What can I help you with?</h2>
+     <p>Start a conversation and explore new possibilities with NEXORA AI.</p>
+
+     <div class="suggestions">
+      <button onclick="useSuggestion('Explain something interesting')">
+       Explain something
+      </button>
+      <button onclick="useSuggestion('Help me write something')">
+       Help me write
+      </button>
+      <button onclick="useSuggestion('Help me with coding')">
+       Help me code
+      </button>
+     </div>
+    </div>
+   </div>
+
+   <div class="composer-wrap">
+    <div class="composer">
+     <textarea id="message-input"
+      placeholder="Message NEXORA AI..."
+      rows="1"
+      onkeydown="handleInputKey(event)"></textarea>
+
+     <button class="send-btn" id="send-btn"
+      onclick="sendMessage()">➤</button>
+    </div>
+
+    <div class="composer-note">
+     NEXORA AI can make mistakes. Verify important information.
+    </div>
+   </div>
+  </main>
+
+ </div>
+  </section>
+  <script>
+/* =================================
+   NEXORA AI — MAIN JAVASCRIPT
+================================= */
+
+const TOOLS = [
+  "AI Chat",
+  "AI Search",
+  "AI Answers",
+  "AI Coding",
+  "AI Images"
+];
+
+const STORAGE_KEY = "nexora_tool_chats_v1";
+const ACTIVE_KEY = "nexora_active_tool_v1";
+
+let currentTool = "AI Chat";
 let currentChatId = null;
-let isSending = false;
+let conversations = {};
 
-function makeId(){
-  return Date.now().toString(36) +
-    Math.random().toString(36).slice(2);
-}
+const $ = (id) => document.getElementById(id);
 
-function saveChats(){
-  try{
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(conversations)
+function loadData() {
+  try {
+    conversations = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || "{}"
     );
-    if(currentChatId) localStorage.setItem(ACTIVE_CHAT_KEY,currentChatId);
-  }catch(error){
-    console.error('Chat save failed:',error);
+  } catch {
+    conversations = {};
   }
-}
 
-function loadChats(){
-  try{
-    const saved = localStorage.getItem(STORAGE_KEY);
-
-    if(saved){
-      const parsed = JSON.parse(saved);
-
-      if(Array.isArray(parsed)){
-        conversations = parsed.filter(c =>
-          c &&
-          typeof c.id === 'string' &&
-          Array.isArray(c.messages)
-        );
-      }
+  TOOLS.forEach(tool => {
+    if (!Array.isArray(conversations[tool])) {
+      conversations[tool] = [];
     }
-  }catch(error){
-    conversations = [];
+  });
+
+  // Purani NEXORA chats ko AI Chat mein preserve karo
+  if (!conversations["AI Chat"].length) {
+    try {
+      const oldChats = JSON.parse(
+        localStorage.getItem("nexora_chats_v1") || "[]"
+      );
+
+      if (Array.isArray(oldChats)) {
+        conversations["AI Chat"] = oldChats;
+      }
+    } catch {}
   }
 
-  if(conversations.length === 0){
-    createConversation();
-  }else{
-    const savedActiveId = localStorage.getItem(ACTIVE_CHAT_KEY);
-    currentChatId = conversations.some(c=>c.id===savedActiveId)
-      ? savedActiveId : conversations[0].id;
-  }
-
-  renderChat();
-  renderHistory();
-  if(location.hash === '#chat'){
-    chatViewActive = true;
-    document.getElementById('chat-panel').style.display = 'block';
-  }
+  saveData();
 }
 
-function getCurrentChat(){
-  return conversations.find(c => c.id === currentChatId);
+function saveData() {
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(conversations)
+  );
 }
 
-function createConversation(){
+function getCurrentChats() {
+  return conversations[currentTool] || [];
+}
+
+function getCurrentChat() {
+  return getCurrentChats().find(
+    chat => String(chat.id) === String(currentChatId)
+  );
+}
+
+function createChat() {
   const chat = {
-    id: makeId(),
-    title: 'New Chat',
-    updatedAt: Date.now(),
-    messages: []
+    id: Date.now().toString(),
+    title: "New Chat",
+    messages: [],
+    createdAt: new Date().toISOString()
   };
 
-  conversations.unshift(chat);
+  conversations[currentTool].unshift(chat);
   currentChatId = chat.id;
 
-  saveChats();
+  saveData();
+  renderHistory();
+  renderMessages();
+
   return chat;
 }
 
-function newChat(){
-  if(isSending) return;
+function openTool(tool) {
+  if (!TOOLS.includes(tool)) return;
 
-  createConversation();
+  currentTool = tool;
 
-  document.getElementById('chat-question').value = '';
+  const title = $("toolTitle");
+  if (title) title.textContent = tool;
 
-  renderChat();
-  renderHistory();
-
-  toggleSidebar(false);
-
-  document.getElementById('chat-panel').scrollIntoView({
-    behavior:'smooth',
-    block:'start'
+  document.querySelectorAll("[data-tool]").forEach(item => {
+    item.classList.toggle(
+      "active",
+      item.dataset.tool === tool
+    );
   });
 
-  document.getElementById('chat-question').focus();
-}
+  const home = $("homeScreen");
+  const workspace = $("workspace");
 
-function openChat(id){
-  if(isSending) return;
+  if (home) home.style.display = "none";
+  if (workspace) workspace.style.display = "flex";
 
-  const chat = conversations.find(c => c.id === id);
+  const chats = getCurrentChats();
 
-  if(!chat) return;
-
-  currentChatId = id;
-  saveChats();
-  document.getElementById('chat-panel').style.display='block';
-  if(!chatViewActive){ history.pushState({nexoraChat:true},'','#chat'); chatViewActive=true; }
-
-  toggleSidebar(false);
-
-  renderChat();
-  renderHistory();
-
-  scrollChatToBottom();
-}
-
-function renderHistory(){
-  const list = document.getElementById('history-list');
-  list.textContent = '';
-
-  if(conversations.length === 0){
-    const empty=document.createElement('div');
-    empty.className='sidebar-empty';
-    empty.textContent='No previous chats yet.';
-    list.appendChild(empty);
-    return;
+  if (!currentChatId || !chats.some(
+    chat => String(chat.id) === String(currentChatId)
+  )) {
+    currentChatId = chats.length ? chats[0].id : null;
   }
 
-  conversations
-    .slice()
-    .sort((a,b) => b.updatedAt - a.updatedAt)
-    .forEach(chat=>{
-      const button = document.createElement('button');
+  if (!currentChatId) createChat();
 
-      button.className = 'history-item' +
-        (chat.id === currentChatId ? ' active' : '');
-
-      button.textContent = chat.title || 'New Chat';
-
-      button.onclick = () => openChat(chat.id);
-
-      list.appendChild(button);
-    });
+  renderHistory();
+  renderMessages();
+  closeSidebar();
 }
 
-/* AUTOMATIC CHAT SCROLL */
+function showHome() {
+  const home = $("homeScreen");
+  const workspace = $("workspace");
 
-function scrollChatToBottom(){
-  const area = document.getElementById('chat-messages');
+  if (workspace) workspace.style.display = "none";
+  if (home) home.style.display = "block";
 
-  requestAnimationFrame(()=>{
-    area.scrollTop = area.scrollHeight;
-    requestAnimationFrame(()=>{ area.scrollTop = area.scrollHeight; });
+  closeSidebar();
+}
+
+function newConversation() {
+  createChat();
+
+  const input = $("messageInput");
+  if (input) input.value = "";
+}
+
+function openConversation(id) {
+  const chat = getCurrentChats().find(
+    item => String(item.id) === String(id)
+  );
+
+  if (!chat) return;
+
+  currentChatId = chat.id;
+
+  renderHistory();
+  renderMessages();
+  closeSidebar();
+}
+
+function renderHistory() {
+  const list = $("historyList");
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  getCurrentChats().forEach(chat => {
+    const item = document.createElement("button");
+
+    item.className = "history-item";
+    item.textContent = chat.title || "New Chat";
+
+    if (String(chat.id) === String(currentChatId)) {
+      item.classList.add("active");
+    }
+
+    item.addEventListener("click", () => {
+      openConversation(chat.id);
+    });
+
+    list.appendChild(item);
   });
 }
 
-function renderChat(){
-  const area = document.getElementById('chat-messages');
-  area.textContent = '';
+function renderMessages() {
+  const box = $("chatMessages");
+  if (!box) return;
+
+  box.innerHTML = "";
 
   const chat = getCurrentChat();
 
-  if(!chat || chat.messages.length === 0){
-    const empty = document.createElement('div');
-    empty.className = 'empty-chat';
-
-    const heading = document.createElement('h2');
-    heading.textContent = 'What can I help with?';
-
-    const paragraph = document.createElement('p');
-    paragraph.textContent =
-      'Ask anything. Explore ideas, learn something new and start a conversation with NEXORA AI.';
-
-    empty.appendChild(heading);
-    empty.appendChild(paragraph);
-
-    area.appendChild(empty);
+  if (!chat || !chat.messages.length) {
+    const welcome = document.createElement("div");
+    welcome.className = "empty-chat";
+    welcome.textContent = "What would you like to explore?";
+    box.appendChild(welcome);
     return;
   }
 
-chat.messages.forEach(message=>{
-    addMessageToScreen(message.role,message.content);
+  chat.messages.forEach(message => {
+    const row = document.createElement("div");
+    row.className = "message " + message.role;
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+    content.textContent = message.content;
+
+    row.appendChild(content);
+    box.appendChild(row);
   });
 
-  scrollChatToBottom();
+  box.scrollTop = box.scrollHeight;
 }
 
-function addMessageToScreen(role,content,isError=false){
-  const area = document.getElementById('chat-messages');
-
-  const wrapper = document.createElement('div');
-  wrapper.className = 'message ' +
-    (role === 'user' ? 'user' : 'assistant') +
-    (isError ? ' error' : '');
-
-  const label = document.createElement('div');
-  label.className = 'message-label';
-  label.textContent = role === 'user' ? 'You' : 'NEXORA AI';
-
-  const bubble = document.createElement('div');
-  bubble.className = 'message-content';
-  bubble.textContent = content;
-
-  wrapper.appendChild(label);
-  wrapper.appendChild(bubble);
-
-  area.appendChild(wrapper);
-
-  scrollChatToBottom();
-
-  return bubble;
-}
-
-/* SEND MESSAGE */
-
-async function sendChat(){
-  if(isSending) return;
-
-  const input = document.getElementById('chat-question');
-  const button = document.getElementById('send-button');
-
-  const message = input.value.trim();
-
-  if(!message) return;
-
-  let chat = getCurrentChat();
-
-  if(!chat){
-    chat = createConversation();
+function updateChatTitle(chat, message) {
+  if (chat.title === "New Chat") {
+    chat.title = message.slice(0, 35);
   }
+}
 
-  const history = chat.messages
-    .slice(-12)
-    .map(m=>({
-      role:m.role,
-      content:m.content
-    }));
+function addMessage(role, content) {
+  const chat = getCurrentChat();
+  if (!chat) return;
 
   chat.messages.push({
-    role:'user',
-    content:message
+    role,
+    content
   });
 
-  if(chat.messages.length === 1){
-    chat.title = message.slice(0,45) +
-      (message.length > 45 ? '...' : '');
+  if (role === "user") {
+    updateChatTitle(chat, content);
   }
 
-  chat.updatedAt = Date.now();
+  saveData();
+  renderHistory();
+  renderMessages();
+}
 
-  saveChats();
+function showLoading() {
+  const box = $("chatMessages");
+  if (!box) return;
 
-  input.value = '';
+  const loading = document.createElement("div");
+  loading.id = "nexoraLoading";
+  loading.className = "message assistant";
 
-  addMessageToScreen('user',message);
+  const content = document.createElement("div");
+  content.className = "message-content";
+  content.textContent = "Thinking...";
 
-  const thinkingBubble = addMessageToScreen(
-    'assistant',
-    'Thinking...'
-  );
+  loading.appendChild(content);
+  box.appendChild(loading);
+  box.scrollTop = box.scrollHeight;
+}
 
-  isSending = true;
-  button.disabled = true;
-  button.textContent = 'Wait...';
+function removeLoading() {
+  const loading = $("nexoraLoading");
+  if (loading) loading.remove();
+}
 
-  try{
-    const response = await fetch('/api/chat',{
-      method:'POST',
-      headers:{
-        'Content-Type':'application/json'
+async function sendMessage() {
+  const input = $("messageInput");
+  if (!input) return;
+
+  const message = input.value.trim();
+  if (!message) return;
+
+  if (!currentChatId) createChat();
+
+  input.value = "";
+  addMessage("user", message);
+
+  const chat = getCurrentChat();
+  showLoading();
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
       },
-      body:JSON.stringify({
+      body: JSON.stringify({
         message,
-        history
+        history: chat.messages.slice(0, -1)
       })
     });
 
     const data = await response.json();
 
-    if(!response.ok){
-      throw new Error(data.error || 'AI request failed');
+    removeLoading();
+
+    if (!response.ok) {
+      throw new Error(data.error || "AI request failed");
     }
 
-    if(!data.reply || typeof data.reply !== 'string'){
-      throw new Error('AI returned an empty response');
-    }
+    const reply = data.reply || "I couldn't generate a response.";
 
-    thinkingBubble.textContent = data.reply;
+    addMessage("assistant", reply);
 
-    chat.messages.push({
-      role:'assistant',
-      content:data.reply
-    });
+  } catch (error) {
+    removeLoading();
 
-    chat.updatedAt = Date.now();
+    addMessage(
+      "assistant",
+      "Sorry, something went wrong. Please try again."
+    );
 
-    saveChats();
-    renderHistory();
+    console.error("NEXORA error:", error);
+  }
+}
 
-    scrollChatToBottom();
+function handleInputKey(event) {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
+}
 
-  }catch(error){
+function toggleSidebar() {
+  const sidebar = $("sidebar");
+  if (sidebar) sidebar.classList.toggle("open");
+}
 
-    const errorMessage =
-      'Sorry, something went wrong: ' + error.message;
+function closeSidebar() {
+  const sidebar = $("sidebar");
+  if (sidebar) sidebar.classList.remove("open");
+}
 
-    thinkingBubble.textContent = errorMessage;
+function homeSearch() {
+  const input = $("homeSearchInput");
+  if (!input) return;
 
-    const wrapper = thinkingBubble.parentElement;
-    wrapper.classList.add('error');
+  const text = input.value.trim();
+  if (!text) return;
 
-    chat.messages.push({
-  role: 'assistant',
-  content: errorMessage
+  openTool("AI Search");
+
+  const chatInput = $("messageInput");
+  if (chatInput) {
+    chatInput.value = text;
+    sendMessage();
+  }
+
+  input.value = "";
+}
+
+function useSuggestion(text) {
+  const input = $("messageInput");
+  if (!input) return;
+
+  input.value = text;
+  input.focus();
+}
+
+/* TOOL BUTTONS */
+
+document.querySelectorAll("[data-tool]").forEach(button => {
+  button.addEventListener("click", () => {
+    openTool(button.dataset.tool);
+  });
 });
 
-chat.updatedAt = Date.now();
+/* INITIALIZE */
 
-saveChats();
+loadData();
+
+currentTool = localStorage.getItem(ACTIVE_KEY) || "AI Chat";
+
+if (!TOOLS.includes(currentTool)) {
+  currentTool = "AI Chat";
+}
+
+currentChatId = null;
+
 renderHistory();
-
-scrollChatToBottom();
-
-} finally {
-
-  isSending = false;
-  button.disabled = false;
-  button.textContent = 'Send ↗';
-
-}
-
-}
-
-document.getElementById('chat-question').addEventListener('keydown',event=>{
-  if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); sendChat(); }
-});
-
-loadChats();
+renderMessages();
 
 </script>
+
 </body>
 </html>
-
-
-  
